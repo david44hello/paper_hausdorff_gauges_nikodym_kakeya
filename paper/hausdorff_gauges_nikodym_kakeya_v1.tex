@@ -1,0 +1,460 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,esint}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={One Infinite Sum Decides How Small a Set Containing Punctured Planes through Every Point Can Be},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Nik}{\mathcal N}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\less}{\lesssim}
+
+\title[Hausdorff gauges for Nikodym and Kakeya sets]{One Infinite Sum Decides How Small a Set Containing Punctured Planes through Every Point Can Be}
+\author{Dave Goel}
+\subjclass[2020]{Primary 28A78; Secondary 28A75, 42B25}
+\keywords{Nikodym sets, Kakeya sets, Hausdorff measures, gauge functions, Kakeya maximal function, Baire category}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25672152}{December 27, 2026, 01:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/QXVHV.KWZXC}{mathpreprints.org/QXVHV.KWZXC}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+A gauge $h$ measures a set in $\R^n$ through covers in which a piece of diameter $r$ costs $h(r)$. For $1\le k<n$ we determine the gauges for which a set of zero $h$-measure can contain, for every point $x$ of $\R^n$, an affine $k$-plane through $x$ with only the point $x$ removed. This is possible exactly when an explicit series formed from $h$ diverges. When the series converges, sets of $\sigma$-finite $h$-measure are already too small in a much stronger sense: for almost every point $x$, every $k$-plane through $x$ meets the set in zero $k$-volume. For the gauges $r^n(\log(1/r))^a(\log\log(1/r))^b$, zero measure is possible exactly when $a<n-k$, or $a=n-k$ and $b\le n-k$. For lines, we extend the series criterion for planar Kakeya sets to every dimension. We also consider compact Kakeya sets, and compact sets that contain, for each point of the unit cube, at least one unit of $k$-volume of some $k$-plane through that point, within distance $10\sqrt n$ of it. For each of these two classes we find, up to factors depending only on $n$, the least cost of a cover by balls whose diameters come from a prescribed set of small numbers; here the covered set may be chosen to suit these diameters. The lower bounds rest on Lewko's sharp Kakeya maximal inequality, in dimension $n-k+1$. The constructions choose in monotone order the places at which the binary digits of the slope are focused, and this lets planes pass through every required point.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QXVHV.KWZXC}{mathpreprints.org/QXVHV.KWZXC} and \href{https://github.com/david44hello/paper_hausdorff_gauges_nikodym_kakeya/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 01:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25672152}{doi:10.5281/zenodo.25672152} (latest \href{https://doi.org/10.5281/zenodo.25672151}{25672151}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hausdorff_gauges_nikodym_kakeya/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+For every $n\ge2$ there are sets of Lebesgue measure zero in $\R^n$ that contain, for every point $x$ of $\R^n$, a hyperplane through $x$ with only the point $x$ removed. They are called Nikodym sets, and their existence in every dimension was proved by Falconer \cite{Falconer}. A Kakeya set, which contains a unit segment in every direction, can have measure zero as well. This paper determines how small such sets can be when their size is measured more finely than by volume, and for Nikodym sets it treats planes of every dimension $k$ in place of hyperplanes.
+
+\paragraph{The question.}
+A \emph{gauge} is a finite positive nondecreasing function $h$ on $(0,\infty)$ tending to zero at zero, with $h(0)=0$. Write $\HH^h$ for the Hausdorff outer measure made with costs $h(\diam U)$ and countable covers. The gauge $r^n$ gives Lebesgue measure up to a constant factor. Increasing the gauge near zero cannot decrease the measure. A set null for the larger gauge is null for the smaller one. We ask for which gauges a set of zero $\HH^h$ measure can contain a punctured $k$-plane through every point.
+
+Write $n=k+d$ with $k,d\ge1$, so that $d$ is the codimension of the planes. By volume we mean outer Lebesgue measure, on every Euclidean space and on affine planes, whenever the set in question need not be measurable. A set is $\sigma$-finite for $\HH^h$ if it is covered by countably many sets of finite outer measure. For integers $j\ge0$ put
+\[
+ B_j=\{r>0:2^j\le\log_2(1/r)<2^{j+1}\},\qquad
+ S(D)=\sum_{j\ge0}2^j\sup_{r\in D\cap B_j}
+               \left(\frac{r^n}{h(r)}\right)^{1/d},
+\]
+with empty suprema zero. Set $S=S((0,1/2])$. Thus each term of $S$ looks at one band of diameters, those for which $\log_2(1/r)$ has the size $2^j$, and it measures how cheap $h(r)$ can be in this band compared with $r^n$.
+
+\begin{theorem}\label{main}
+Let $h$ be a gauge and let $S$ be the sum above. If $S<\infty$ and $E\subset\R^n$ is $\sigma$-finite for $\HH^h$, then
+outside a Lebesgue null set of $x\in\R^n$, every affine $k$-plane through
+$x$ meets $E$ in zero $k$-volume.
+If $S=\infty$ there is an $F_\sigma$ set $E$ of zero $\HH^h$ measure
+such that for every $x\in\R^n$ some affine $k$-plane $P$ through $x$
+satisfies $P\setminus\{x\}\subset E$. The set may also be taken Lebesgue null.
+
+For $k=1$ there is a second dichotomy. In the convergent case a
+$\sigma$-finite set meets every line parallel to $\omega$ in zero length for almost every
+direction $\omega$ with respect to surface measure. In the divergent case there is a compact set of zero
+$\HH^h$ measure containing a unit segment in every direction.
+\end{theorem}
+
+The planes and segments need not depend measurably on the point or the direction.
+For a gauge that equals $r^n(\log(1/r))^a(\log\log(1/r))^b$ for small $r$, the summands
+are comparable for large $j$ to $2^{j(1-a/d)}j^{-b/d}$. Thus divergence
+holds for $a<d$ and for $a=d$, $b\le d$, and in no other case. For example, a set in $\R^3$ that contains a punctured plane through every point can be null for $r^3\log(1/r)\log\log(1/r)$, and for punctured lines both exponents may be raised to two. If $h(r)/r^n$ is monotone
+near zero, comparison on consecutive bands gives the equivalent convergence
+test $\int_0^{1/2}(r^n/h(r))^{1/d}\,dr/r<\infty$.
+The supremum formulation also covers gauges with jumps.
+
+\paragraph{The least cost of a cover.}
+We give a quantitative version. For $D\subset (0,1/2]$ write
+$\cost_D(E)$ for the infimum of $\sum_i h(r_i)$ over countable covers
+of $E$ by open balls of diameters $r_i\in D$. Write $|\cdot|_k$ for $k$-volume and $B(x,\rho)$ for the ball of radius $\rho$ about $x$. We use two classes of compact sets.
+\begin{itemize}[leftmargin=2em]
+\item $\Nik_{n,k}$ consists of compact sets $E\subset\R^n$ such that for every
+$x\in[0,1]^n$ some affine $k$-plane $P$ through $x$ satisfies
+$|E\cap P\cap B(x,10\sqrt n)|_k\ge1$.
+\item $\K_n$ consists of compact sets in $\R^n$ containing a unit segment in
+every direction.
+\end{itemize}
+We write $X\less Y$ if $X\le CY$ with a constant $C$, and $X\asymp Y$ if $X\less Y$ and $Y\less X$. A subscript names the parameters on which the constant may depend.
+\begin{theorem}\label{finite}
+There is $0<r_0(n)\le 1/2$ such that for every gauge $h$ and every nonempty $D\subset(0,r_0(n)]$,
+\[
+ \inf_{E\in\Nik_{n,k}}\cost_D(E)\asymp_n S(D)^{-d}.
+\]
+For $k=1$ the assertion also holds with $\K_n$ in place of $\Nik_{n,1}$.
+We interpret $\infty^{-d}=0$. The lower bounds also hold for countable covers by arbitrary
+sets with diameters in $D$.
+\end{theorem}
+For one diameter $r$ the answer is comparable to
+$h(r)r^{-n}(\log(1/r))^{-d}$. With several diameters the contributions of the bands are added first, and the sum is then raised to the power $-d$.
+The infima in Theorem~\ref{finite} allow the set to depend on $D$, and we do not claim that one compact set comes close to them for all $D$ at once.
+The construction of one set working down to arbitrarily small scales in
+Theorem~\ref{main} needs an additional argument.
+
+\paragraph{What was known.}
+Chang, Cs\"ornyei, H\'era and Keleti \cite[Section 5]{CCHK} showed by a Baire category argument that Lebesgue null sets with a punctured hyperplane through every point are typical. A punctured hyperplane contains punctured planes of all smaller dimensions, so for Lebesgue measure the existence question was settled for every $k$. What is new here is the threshold among the gauges, which depends on the codimension $d$ through the exponent $1/d$ in the series. We use a category argument of the same type.
+
+For planar Kakeya sets Keich \cite{Keich} found the sharp bound at one common radius and distinguished it from the question for Hausdorff measures, where different radii may be used on different parts of a segment. The grouping of radii by the size of their logarithms goes back to his Claim~3.2, and the focusing of binary digits of the slope at equally spaced places to his Theorem~1. Molter and Rela \cite{MR} asked for a gauge that fits the whole class of planar Kakeya sets, and Chen, Yan and Zhong \cite{CYZ} gave a binary construction of a planar set of this kind with finite measure for the gauge $r^2\log(1/r)$. In higher dimensions there are equal-radius neighborhood bounds by Fern\'andez-Delgado and de la Salle \cite{FDS} and by Altaf \cite{Altaf}, where a single set attains the bound for every small radius. Altaf's estimate on planar truncated Nikodym
+sets concerns a fixed set at sufficiently small scales. Appendix~C of \cite{Wave} arranges tubes of one width so that they are disjoint over one interval and have a small union over another.
+
+Our lower bound uses the sharp maximal inequality of Lewko \cite{Lewko}, which we cite and do not prove. In dimension two it is a classical inequality of Bourgain, see \cite[(3)]{Keich}. We combine it with the grouping and projective arguments of \cite[Sections 9.3--9.4]{Wave}. We give the arguments that we need in full.
+
+During the preparation and submission of this manuscript, we learned that ProgramComputer \cite{PC} had also proved the planar Kakeya case, that is, the series criterion for compact Kakeya sets in $\R^2$ and the statement that no such set is $\sigma$-finite when the series converges. Our construction of small sets builds on the one in \cite{PC}. We go farther by treating Kakeya sets in higher dimensions, placing punctured $k$-planes through every point for each $1\le k<n$, and determining up to dimensional factors the infimum of the covering cost for every nonempty prescribed set of sufficiently small diameters.
+
+In detail, the criterion in \cite{PC} is stated for right-continuous gauges. It caps each summand, up to constants, at one, which does not affect convergence. Its bands differ from ours, but each band meets a bounded number of ours, at comparable values of $\log(1/r)$. We take the following steps from \cite[Section 5]{PC}: each band receives an interval whose length is proportional to its weight, one efficient diameter is used for the whole interval, additional digits control the tail, and successive stages use disjoint blocks of digits, with zeros at the unused places. The inverse-sum law for the cost is implicit in the plane in \cite[Sections 4 and 5]{PC}. Theorem~\ref{finite} makes it explicit and extends it to every dimension and codimension. Three things are different here. First, we focus the digits in monotone order along the whole interval. Then, at each point on a chosen side of the interval, the lines take every value in a cube, and this is what lets the planes pass through prescribed points. Second, a Baire category argument combines these finite constructions into one set that contains a whole punctured plane through every point. Third, our lower bound comes from the maximal inequality and not from a count of incidences. It needs no compactness, it applies to planes of every codimension, and it gives the conclusion for almost every point or direction.
+
+
+\section{From tubes to covers}
+
+Throughout this section $q=d+1$. The analytic input in $\R^{q}$ is
+\begin{equation}\label{K}
+ \|K_\delta f\|_{L^q(S^{q-1})}
+ \less_q (\log(2/\delta))^{d/q}\|f\|_{L^q(\R^q)},\qquad 0<\delta\le1,
+\end{equation}
+where $K_\delta f$ is the function on the unit sphere $S^{q-1}$ whose value at a direction is the supremum over the centers of unit segments
+in this direction of the average of $|f|$ over the open
+$\delta$-neighborhood of the segment. This is the statement
+\texttt{KakeyaPalomar.sharpMaximalBound} of \cite{Lewko}.
+All constants below, also those in $\less$, may depend on the dimension and on fixed bounded
+regions and separation parameters. The symbol $\fint$ denotes an average.
+
+\begin{lemma}\label{graph}
+Let $q=d+1$ and write $(s,y)\in\R^k\times\R^d$. Fix $M,R>0$ and $0<a<R$.
+For an open set $G\subset\R^n$ of finite volume and $0<\delta<1/2$, let
+\[
+ L(s,y)=\sup_{\|A\|\le M}\int_{a\le |u|\le R}
+ \fint_{|z|<\delta}\one_G(s+u,y+Au+z)\,dz\,du ,
+\]
+where $A:\R^k\to\R^d$ is linear with the Euclidean operator norm. On each fixed bounded box $Q$,
+\[
+ \|L\|_{L^q(Q)}\less (\log(2/\delta))^{d/q}|G|^{1/q},
+\]
+with a constant that depends only on $n$, $M$, $R$, $a$ and $Q$.
+\end{lemma}
+
+\begin{proof}
+Use polar coordinates $u=t e$ and bound $t^{k-1}$ by a constant.
+Enlarge the supremum by allowing $v=Ae$ to be chosen separately for
+each $e\in S^{k-1}$, with $|v|\le M$. It suffices by Minkowski's
+inequality to get the bound uniformly for fixed $e$. These functions
+are measurable by lower semicontinuity, including in $e$.
+Write $s=w+\tau e$ with $w\perp e$. For fixed $w,\tau$ the expression
+to bound in $L^q$ of $y$ is
+\[
+ \sup_{|v|\le M} \int_a^R \fint_{|z|<\delta}
+ \one_G(w+(\tau+t)e,y+tv+z)\,dz\,dt.
+\]
+For $k=1$ the two signs are counted separately and $w$ is absent.
+On this slice send $(t,Y)$ to $(T,Z)=(1/t,Y/t)$.
+The absolute Jacobian determinant of this map is $t^{-(d+2)}$, so it and its inverse are bounded for $a\le t\le R$.
+Let $f_{w,\tau}$ be the indicator of the image of
+$\{(t,Y):a\le t\le R,\ (w+(\tau+t)e,Y)\in G\}$. Since $G$ has finite volume, Fubini's theorem shows that this image has finite volume for almost every $(w,\tau)$, and then $f_{w,\tau}\in L^q(\R^q)$. We only use these slices.
+The integration region becomes a strip of width at most $C\delta$
+about $Z=v+Ty$ over $1/R\le T\le1/a$. Since $y$ is bounded, this
+strip is covered by a bounded number of tubes of length one and radius
+$\delta$ with direction $(1,y)/|(1,y)|$ (subdivide longitudinally and
+cover transverse disks by a bounded number of disks).
+Thus the expression is at most a constant times
+$K_\delta f_{w,\tau}$ at this direction. The surface Jacobian in $y$
+is bounded below on bounded sets. By \eqref{K} its $q$-th power
+integrated in $y$ is bounded by
+\[
+ C(\log(2/\delta))^d\int_a^R\int_{\R^d}
+      \one_G(w+(\tau+t)e,Y)\,dY\,dt .
+\]
+Integrate in $w,\tau$ and apply Fubini to finish.
+\end{proof}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{finite}]
+For a countable cover of $E$ of finite cost with diameters in $D$
+(also allowing singletons), write $c_j$ for the cost in $B_j$ and
+$W_j$ for the corresponding summand of $S(D)$. We need only consider
+$S(D)<\infty$. In each nonempty set of positive diameter $r$ take a point
+and form the open ball about it of radius $3r$. Let $G_j$ be the union
+of these balls for $r\in B_j$. Then
+\begin{equation}\label{covered}
+ |G_j|\less_n 2^{-jd} W_j^d c_j,\qquad
+ \delta_j=2^{-2^{j+1}}.
+\end{equation}
+Every covered point in the band has its entire $\delta_j$-neighborhood
+in $G_j$. The countably many discarded points affect no positive-dimensional
+volume. In particular $L_j$ from Lemma~\ref{graph} for $G_j,\delta_j$
+majorizes the parameter volume covered by that band on any of the graphs
+in the lemma. Outer volume suffices since the integrand is one at all
+such parameters. If $Q$ and the annulus are fixed, then
+\begin{equation}\label{sum}
+ \left\|\sum_j L_j\right\|_{L^q(Q)}
+ \less \sum_j W_j^{d/q}c_j^{1/q}
+ \le S(D)^{d/q}\left(\sum_j c_j\right)^{1/q}.
+\end{equation}
+Every $k$-plane is a graph in some coordinate splitting with
+$\|A\|\le M_n$: an orthonormal frame has a $k$-row minor of absolute
+determinant at least $\binom nk^{-1/2}$ by Cauchy--Binet.
+Graph volume and parameter volume are uniformly comparable.
+For $\Nik_{n,k}$ take $Q=[0,1]^n$, $R=10\sqrt n$ and $a$ so small
+that the graph volume on $|u|<a$ is below $1/2$. The sum in
+\eqref{sum}, added over the finitely many splittings, is bounded below
+on $Q$ by a dimensional constant. This proves the first lower estimate
+in Theorem~\ref{finite}.
+
+When $k=1$ we can instead use $C_n K_{\delta_j}\one_{G_j}$ to
+majorize the length covered on any unit segment in a given direction:
+integrate over the transverse $\delta_j$-disks at the covered points.
+The tube volume is comparable to $\delta_j^d$.
+Equations \eqref{K} and \eqref{covered} now give \eqref{sum} on the
+sphere for these majorants. Their sum bounds one from below for
+$E\in\K_n$. This proves the other lower estimate.
+\end{proof}
+
+\begin{proof}[Proof of the convergent half of Theorem~\ref{main}]
+If $S<\infty$ and $\HH^h(E)<\infty$, take covers with bounded
+cost and diameters tending uniformly to zero. The corresponding tails
+of $S$ tend to zero, so the norms in \eqref{sum} tend to zero.
+Passing to an almost everywhere vanishing subsequence proves the
+assertions for finite measure, using countably many boxes and annuli
+exhausting $0<|u|<\infty$ for the graph assertion. Every line is a
+countable union of unit segments. Countable subadditivity on each
+plane or line gives the $\sigma$-finite assertions.
+\end{proof}
+
+
+\section{Choosing a cover and reaching every base point}
+
+We first construct one family of lines in $\R^{1+d}$, with parameters
+$t\in\R$ and transverse variable in $\R^d$. It will also be used with
+$k-1$ free coordinates. For a compact interval $J$ of positive length
+and a sequence $b=(b_i)_{i\ge1}$ in $J$, set
+\[
+ f_\epsilon(t)=\sum_{i\ge1}2^{-i}\epsilon_i(t-b_i),
+ \qquad \epsilon_i\in\{-1,1\}^d.
+\]
+The series gives all slopes in $[-1,1]^d$ and depends continuously on the
+digit string, locally uniformly in $t$. If $b_i$ increase and $s$ is to
+the left of $J$, or if $b_i$ decrease and $s$ is to its right, then
+\begin{equation}\label{full}
+ \{f_\epsilon(s):\epsilon\}\supset
+ [-\operatorname{dist}(s,J),\operatorname{dist}(s,J)]^d.
+\end{equation}
+Indeed $a_i=2^{-i}|s-b_i|$ satisfies $a_i\le\sum_{l>i}a_l$ since
+$|s-b_i|$ is nondecreasing. Signed subsums fill the interval of radius
+$\sum_i a_i$: the two intervals for the next sign overlap and the tail
+tends to zero. The coordinates are independent. This exterior projection
+property will allow us to prescribe points through which the planes pass.
+
+The next lemma allocates an interval to each band, as in \cite[Section 5]{PC}. There the arithmetic progression of focusing places is continued beyond its interval in order to control the tail. Here we repeat the last endpoint, so that the sequence stays monotone and \eqref{full} applies.
+
+\begin{lemma}\label{sweep}
+There is a number $0<r_0(n)\le1/2$, the one that we use in Theorem~\ref{finite}, with the following property. Let $h$ be a gauge.
+Fix a bounded closed box $U\subset\R^{k-1}$ (a point if $k=1$), a compact
+interval $J$ of positive length, and a bound $M>0$.
+Let $p:\R^k\to\R^d$ be affine with linear part of norm at most $M$ and
+$0<c\le M$. Choose nondecreasing or nonincreasing order.
+For every nonempty $D\subset(0,r_0(n)]$ and $0<H<S(D)$ there is a
+sequence $b$ in $J$ monotone in the chosen order such that
+\begin{equation}\label{family}
+ \{(t,w,p(t,w)+c f_\epsilon(t)):t\in J,\ w\in U,\ \epsilon\in
+ (\{-1,1\}^d)^{\N}\}
+\end{equation}
+has a finite cover by open balls of diameters $r_i\in D$ of cost $\sum_i h(r_i)$ at most
+$C H^{-d}$. The constant $C$ depends only on $n,M,J,U$.
+\end{lemma}
+
+\begin{proof}
+Use a finite subcollection of nonempty bands, with indices of one parity,
+and pick $r_j\in D\cap B_j$ so that
+\[
+ m_j=\lfloor\log_2(1/r_j)\rfloor,\qquad
+ w_j=m_j(r_j^n/h(r_j))^{1/d},\qquad W=\sum_j w_j>H/4.
+\]
+This is possible by taking a finite sum exceeding $H$, choosing the
+larger parity sum and approximating each supremum within a factor two.
+Delete indices with $w_j/W<2^{-m_j/32}$.
+Since $m_j\ge2^j$, the deleted relative weights add up to at most $\sum_j2^{-2^j/32}$ over the bands that meet $(0,r_0]$. By choosing $r_0=r_0(n)$ sufficiently small we lose at most
+half the total. Denote the surviving sum by $W'$. Cut $J$ into consecutive
+closed intervals (sharing endpoints) of relative lengths
+$\ell_j=w_j/W'$, in order of increasing $j$ along the chosen sweep.
+Thus $\ell_j\ge2^{-m_j/32}$. The absolute length is $|J|\ell_j$.
+
+For each retained $j$ abbreviate $m=m_j$ and let
+$\alpha=\lceil m/2\rceil$, $\beta=\lfloor3m/4\rfloor$, $\kappa=\lfloor7m/8\rfloor$.
+Place $b_\alpha,\ldots,b_\beta$ equally spaced across the assigned interval
+including the endpoints, in the chosen order. Set $b_{\beta+1},\ldots,b_\kappa$
+equal to the last endpoint. The next retained depth is at least $2m$,
+so these blocks do not intersect. Fill the gaps and the two ends
+monotonically by endpoint values.
+
+For $t$ in this interval choose $\alpha\le l\le \beta$ with
+$|t-b_l|\less |J|\ell_j/m$. Then
+\[
+ \sum_{i>l}2^{-i}|t-b_i|
+ \less |J|\left(\frac{\ell_j}m
+        \sum_{i>l}2^{-i}(i-l+1)+2^{-\kappa}\right)
+ \less |J|\frac{\ell_j}m2^{-l}.
+\]
+Indeed $\kappa-l\ge m/8-1$ and $\ell_j\ge2^{-m/32}$.
+At each fixed $(t,w)$ there are at most $2^{ld}$ prefixes, each giving
+a transverse box of side at most $C_1\ell_j 2^{-l}/m$.
+
+Cover the parameter rectangle by cells of diameter at most $r_j$
+with a sample point in each. At most $C_2\ell_j r_j^{-k}$ cells suffice
+since $\ell_j\ge r_j$. Choose $l$ at the sample point. For each fixed
+string the graph varies by $O_{n,M}(r_j)$ in that cell. Hence each
+prefix there needs at most $C_3(\ell_j 2^{-l}/(m r_j))^d$ balls of
+diameter $r_j$, by a Euclidean grid, since the ratio is at least one
+for large $m$. The value of $l$ cancels. Summing costs gives
+\[
+ \sum_{\rm balls}h(\diam B)\less\sum_j
+ \frac{\ell_j^{d+1}h(r_j)}{m_j^d r_j^n}
+ =\sum_j\frac{\ell_j^{d+1}}{w_j^d}
+ =(W')^{-d}\less H^{-d}.
+\]
+The construction exhibited a finite open cover. All diameter choices
+were made before counting the balls.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{finite}]
+For $\K_n$ take $J=[0,1]$, $c=1$, $p=0$, $k=1$.
+The family is compact by uniform convergence and contains a segment
+of length at least one of each slope in the cube. Permuting the
+longitudinal coordinate covers all directions.
+
+For $\Nik_{n,k}$ take $J=[2,3]$, $U=[0,1]^{k-1}$,
+$p=(1/2,\ldots,1/2)$ constant, $c=1/2$, and increasing order.
+For any $(s,w_0,y)\in[0,1]^n$, \eqref{full} supplies a string with
+$p+c f_\epsilon(s)=y$. Its graph over $J\times U$ has $k$-volume at
+least one, lies in the ball of radius $10\sqrt n$ about the given
+point, and belongs to an affine $k$-plane through it. In both cases
+let $H$ tend to $S(D)$.
+\end{proof}
+
+
+\section{One set at every scale}
+
+In this section we prove the divergent half of Theorem~\ref{main}. Assume $S=\infty$. Replacing $h(r)$ by $\max(h(r),r^n)$ preserves
+divergence: the $j$-th summand is capped at $2^j$. We make this replacement
+so that zero measure also implies Lebesgue nullity. Every tail of the
+series diverges since each individual term is finite.
+
+\begin{proof}[Proof of the divergent half of Theorem~\ref{main} for Kakeya sets]
+Take the construction over $[0,1]$ from the proof of the upper bounds in Theorem~\ref{finite}, applying the proof of Lemma~\ref{sweep} successively with
+$H\to\infty$, using each time only bands so far out that the new digit
+blocks start after the earlier ones. We keep the prescribed entries from
+each block $[\alpha,\kappa]$ and, as in \cite[Section 5]{PC}, fill all remaining positions by zero. The resulting
+sequence need not be monotone. In the covering proof only the entries
+within each such block and boundedness of all entries were used.
+Consequently the compact family has arbitrarily fine covers of cost
+tending to zero. The finite union of its copies under permutations of the coordinates has the required
+properties.
+\end{proof}
+
+\begin{proof}[Proof of the divergent half of Theorem~\ref{main} for punctured planes]
+For planes through prescribed points we instead keep monotonicity in each
+finite approximation and take a Baire category intersection.
+Write $Q=[0,1]^k\times[0,1]^d$, with points denoted $(s,y)$.
+Let $V=[-1,1]^{d\times k}$. Consider the space $\mathcal X$ of compact
+sets $F\subset Q\times V$ projecting onto $Q$, with the Hausdorff metric, where distances in $Q\times V$ are the sum of the Euclidean distance on $Q$ and the operator norm on $V$.
+It is a nonempty closed subspace of the compact hyperspace.
+For closed bounded boxes $I,J\subset\R^k$ of positive side lengths with
+rational endpoints and disjoint projections on some coordinate axis, put
+\[
+ E_{I,J}(F)=\{(u,y+A(u-s)):(s,y,A)\in F,\ s\in I,\ u\in J\}.
+\]
+This is compact, possibly empty. For each integer $\nu\ge1$, the condition
+that it have a finite open ball cover with diameters $<1/\nu$ and total
+cost $<1/\nu$ defines an open subset of $\mathcal X$. Indeed, containment
+in a fixed open union persists by compactness: along any converging
+sequence of counterexamples a subsequence of the parameters converges
+to a witness in the limiting compact set.
+
+To prove density fix $F\in\mathcal X$ and a tolerance $\eta>0$.
+Permute coordinates so that $I_1$ and $J_1$ are disjoint, and write
+$\gamma=\operatorname{dist}(I_1,J_1)>0$.
+We make the choices in the following order. First take a fixed small contraction of $V$ into its interior that moves every matrix by at most $\eta/4$. Its image has a positive distance from the boundary of $V$. Next choose $c>0$ so small that for every matrix $A'$ in this image, coming from $A\in V$, every perturbation
+$A'+c v e_1^{\mathsf T}$, $v\in[-1,1]^d$, lies in $V$ and within $\eta/2$
+of $A$. Then take $\rho$ small compared with $\eta$ and
+$c\gamma/(1+\sup_{A\in V}\|A\|)$. Finally take a finite net $(s_l,y_l,A_l)$ in $F$ of mesh less than $\rho/2$, and let $A_l'$ be the contraction of $A_l$. The closed patches in $Q$ of radius $\rho$ around the points
+$(s_l,y_l)$ cover $Q$.
+
+Keep a constant matrix $A_l'$ on patches with no $s\in I$.
+On each remaining patch let
+$p_l(u)=y_l+A_l'(u-s_l)$. For all base points in the patch, $s_1$
+lies strictly on the same side of $J_1$ as $I_1$, at distance at least
+$\gamma/2$, provided $2\rho<\gamma/2$. Moreover
+$\|y-p_l(s)\|_\infty\le c\gamma/2$. Apply Lemma~\ref{sweep} with
+interval $J_1$, the remaining factors of $J$ as $U$, affine map $p_l$
+and the order giving \eqref{full}. As the set $D$ of allowed diameters take an interval $(0,r_1]$ with $r_1<\min(r_0(n),1/\nu)$, and make
+the cost less than $1/(\nu N)$ where $N$ is the number of patches.
+This is possible since every tail diverges.
+Above each $(s,y)$ in the patch include all matrices
+\[
+ A=A_l'+c\left(\sum_i 2^{-i}\epsilon_i\right)e_1^{\mathsf T}
+ \quad\text{for which}\quad y=p_l(s)+c f_\epsilon(s_1).
+\]
+Equation \eqref{full} ensures at least one string. These triples form
+a compact set by continuity and compactness of the digit space. Their
+planes satisfy
+$y+A(u-s)=p_l(u)+c f_\epsilon(u_1)$, so their traces above $J$ are
+covered by the chosen balls. The union over patches lies in $\mathcal X$
+and is within $\eta$ of $F$ in both directions, since the net points
+are approximated over their own bases and each new triple is close to
+its patch center. Its $E_{I,J}$ satisfies the required condition.
+
+By Baire's theorem some $F$ satisfies all the conditions simultaneously.
+The union of $E_{I,J}(F)$ over the indicated pairs is $F_\sigma$ of
+zero measure. For each $(s,y)\in Q$ fix one matrix above it. Every
+$u\ne s$ can be separated from $s$ in one coordinate by such a pair
+of boxes, so the \emph{same} plane with its base removed belongs to
+this union. Taking integer translates gives every base point of $\R^n$.
+This proves Theorem~\ref{main}.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+\bibitem{Altaf} I. Altaf, \emph{On the measure of neighborhoods of Kakeya and truncated Nikodym sets}, \href{https://arxiv.org/abs/2611.30622}{arXiv:2611.30622} (2026).
+\bibitem{CCHK} A. Chang, M. Cs\"ornyei, K. H\'era and T. Keleti, \emph{Small unions of affine subspaces and skeletons via Baire category}, Adv. Math. \textbf{328} (2018), 801--821, \href{https://arxiv.org/abs/1701.01405}{arXiv:1701.01405}.
+\bibitem{CYZ} X. Chen, L. Yan and Y. Zhong, \emph{On the generalized Hausdorff dimension of Besicovitch sets}, \href{https://arxiv.org/abs/2304.03633v2}{arXiv:2304.03633v2} (2024).
+\bibitem{Falconer} K. J. Falconer, \emph{Sets with prescribed projections and Nikod\'ym sets}, Proc. London Math. Soc. (3) \textbf{53} (1986), 48--64.
+\bibitem{FDS} R. J. Fern\'andez-Delgado and M. de la Salle, \emph{A construction of Kakeya sets in arbitrary dimension}, \href{https://arxiv.org/abs/2607.14824v3}{arXiv:2607.14824v3} (2026).
+\bibitem{Keich} U. Keich, \emph{On $L^p$ bounds for Kakeya maximal functions and the Minkowski dimension in $\R^2$}, Bull. London Math. Soc. \textbf{31} (1999), 213--221, \href{https://doi.org/10.1112/S0024609398005372}{doi:10.1112/S0024609398005372}.
+\bibitem{Lewko} M. Lewko, \emph{Sharp logarithmic Kakeya estimates in every dimension}, formal proof and statement, \texttt{Solution.lean}, \texttt{sharpMaximalBound}, \href{https://github.com/mrklwk/kakeya-sharp/tree/35867137a614119f4f5a1c85683a72518a91b332}{github.com/mrklwk/kakeya-sharp}, commit 3586713, \href{https://palomar-registry.org/entry?id=PALOMAR-2026-11-15-000001\&version=1}{Palomar 2026-11-15-000001, v1} (2026).
+\bibitem{MR} U. Molter and E. Rela, \emph{Improving dimension estimates for Furstenberg-type sets}, Adv. Math. \textbf{223} (2010), 672--688, \href{https://doi.org/10.1016/j.aim.2009.08.019}{doi:10.1016/j.aim.2009.08.019}.
+\bibitem{Wave} OpenAI, \emph{Local smoothing for the Euclidean wave equation}, preprint, 25 October 2026, \href{https://github.com/openai/math/tree/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026}{github.com/openai/math}.
+\bibitem{PC} ProgramComputer, \emph{A series criterion for Hausdorff gauges of planar Kakeya sets}, 19 December 2026, revised 24 December 2026, \href{https://doi.org/10.5281/zenodo.25606067}{doi:10.5281/zenodo.25606067}, \href{https://github.com/ProgramComputer/open-math-research/blob/1eb3ace0bcf767f7fedca893ace017b1ce2963d6/topics/kakeya-exact/paper.tex}{manuscript on GitHub}.
+\end{thebibliography}
+
+\end{document}
