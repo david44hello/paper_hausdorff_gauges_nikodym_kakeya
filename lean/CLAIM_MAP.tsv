@@ -1,0 +1,22 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1	1	Gauges.theorem_one	PROVED GIVEN Lewko	For positive d and k, the combined result assumes sharpMaximalBound in dimension d+1. Each divergent case also has a separate unconditional proof. A gauge vanishes at zero, tends to zero from the right, is nondecreasing on nonnegative arguments and positive on positive arguments.	yes
+Theorem 1.1. Punctured planes	1 and 4	Gauges.punctured_example	PROVED	For every gauge with divergent series and positive k and d, one F-sigma set null for both measures works through every point.	yes
+Theorem 1.1. Compact set of segments	1 and 4	Gauges.compact_example	PROVED	For k=1, d positive and a gauge h with divergent series, one compact set of zero h-Hausdorff measure contains unit segments in every direction.	yes
+Theorem 1.2	1 to 3	Gauges.dimension_constants	PROVED GIVEN Lewko	A single cutoff in (0,1/2] and two positive constants for each ambient dimension n. For every split n=d+k with d,k positive, the two-sided estimate assumes sharpMaximalBound in dimension d+1. The lower bound covers countably many bounded sets with diameters in D or zero, for any gauge and nonempty set D of sufficiently small positive diameters.	yes
+Abstract. Exact logarithmic threshold	1	Gauges.log_punctured_iff	PROVED GIVEN Lewko	For a gauge with the specified formula near zero and positive k,d. The equivalence takes Lewko as a hypothesis. Existence alone follows from log_criterion and punctured_example without Lewko.	no
+Lemma 2.1. Graph maximal estimate	2	Gauges.lemma_three	PROVED GIVEN Lewko	Sharp maximal inequality in dimension d+1. Positive M and 0<a<R, open set of finite volume, 0<δ<1/2. The restriction Q can be arbitrary.	no
+Lemma 3.1. Monotone sweep	3	Gauges.lemma_four	PROVED	For positive k,d and interval length, a fixed enclosing box, M>0, linear part bounded by M, 0<c≤M, either order, nonempty D below the cutoff and 0<H<S(D). The constant is uniform in the gauge and the affine translation.	no
+Gauge series for log powers	1	Gauges.log_criterion	PROVED	Equivalent divergence condition, including equality at both endpoints.	no
+Integral convergence criterion	1	Gauges.integral_criterion	PROVED	The ratio of the gauge to the volume power is monotone in either direction near zero.	no
+Bands	1	Gauges.mem_band_iff_logb	PROVED	For every positive diameter, the endpoint definition agrees with the logarithmic definition.	no
+One allowed diameter	1	Gauges.one_diameter	PROVED GIVEN Lewko	For either normalized class and every sufficiently small positive diameter.	no
+Equivalence for punctured planes	1	Gauges.punctured_iff	PROVED GIVEN Lewko	All gauges, positive dimensions.	no
+Equivalence for compact Kakeya sets	1	Gauges.kak_iff	PROVED GIVEN Lewko	All gauges, dimension at least two.	no
+Theorem 1.2. Unconditional upper bounds	3	Gauges.upper_costs	PROVED	For positive k and d, every gauge h, every set D of sufficiently small positive diameters and 0<H<S(D), a compact set with at least one unit of k-volume on some k-plane through each x of the closed unit cube inside the open ball of radius 10√n about x admits a finite open-ball cover with diameters in D and cost at most C/H^d. For k=1 the same holds for some compact set containing a unit segment in every direction.	yes
+Signed digit projections	3	Gauges.digit_facts	PROVED	Independent signs realize all slopes in the unit coordinate cube and cover the exterior cube on the side specified by monotonicity.	no
+Plane coordinates	1	Gauges.punctured_iff_affine	PROVED	Equivalent to using affine subspaces of the stated dimension.	no
+Plane volume	1	Gauges.orthonormal_volume	PROVED	Independent of the orthonormal coordinates for the same plane.	no
+Witness. Normalized compact classes	1	Gauges.normalized_kak_nik	PROVED	A sufficiently large closed ball belongs to both classes.	no
+Witness. Finite series	1	Gauges.identity_converges	PROVED	Identity gauge in dimension at least two.	no
+Witness. Infinite series	1	Gauges.power_diverges	PROVED	The volume power in positive dimension.	no
+Common cutoff for Lemma 3.1 and Theorem 1.2	1 and 3	Gauges.shared_cutoff	PROVED GIVEN Lewko	One positive cutoff works across all positive dimension splits. Only the two-sided inequalities use the analytic input. The sweep at the common cutoff has no such condition.	no

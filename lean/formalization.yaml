@@ -1,0 +1,154 @@
+version: v0.4
+project:
+  name: "Hausdorff gauges for punctured planes and Kakeya sets given Lewko’s sharp maximal inequality"
+  description: >-
+    For positive k and d, put n = d+k. A gauge h is positive on positive
+    arguments, is nondecreasing on the nonnegative half-line, vanishes at zero
+    and tends to zero from the right. For each j >= 0 take r in D with
+    2^j <= log base 2 of (1/r) < 2^(j+1). Multiply the supremum of
+    (r^n / h(r))^(1/d) on that band by 2^j, with empty supremum zero,
+    and sum over j to get S(D). For D = (0,1/2], divergence characterizes
+    the gauges h for which a set of zero h-Hausdorff measure can contain
+    a punctured affine k-plane through every point of Euclidean n-space. This set can be F-sigma and Lebesgue null. When k = 1,
+    divergence gives a compact set of zero h-Hausdorff measure containing a
+    unit segment in every direction. In the convergent case a set of
+    sigma-finite h-Hausdorff measure has null sections on
+    every such plane through almost every base and, for k = 1, every line
+    parallel to almost every direction. The normalized compact plane class requires
+    at least one unit of k-volume in a k-plane through each point of the unit
+    cube within the open ball of radius 10 sqrt(n) about the point. The compact
+    Kakeya class requires a unit segment in each direction. For each applicable
+    class, take the infimum over its members and all countable covers by open balls
+    with diameters in a prescribed nonempty set of sufficiently small positive numbers.
+    This infimum is comparable to the restricted sum raised to power minus d,
+    with constants depending only on n. The lower bounds and
+    convergent cases assume Lewko's sharp maximal inequality in dimension d+1.
+    The two existence theorems and both upper bounds are proved separately
+    without that hypothesis. The five statements are theorem_one,
+    punctured_example, compact_example, dimension_constants and upper_costs.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA, math.MG]
+  msc2020: [28A78, 28A80, 42B25]
+sources:
+- title: "One Infinite Sum Decides How Small a Set Containing Punctured Planes through Every Point Can Be"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25672151
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25672151
+  relationship: formalizes
+  note: "Preprint. Theorem numbers follow version 1, DOI 10.5281/zenodo.25672152."
+- title: "Sharp logarithmic Kakeya estimates in every dimension"
+  authors: [M. Lewko]
+  id: "PALOMAR-2026-11-15-000001"
+  type: paper
+  location: https://github.com/mrklwk/kakeya-sharp/blob/35867137a614119f4f5a1c85683a72518a91b332/Solution.lean
+  relationship: builds-on
+  note: "KakeyaPalomar.sharpMaximalBound, version 1, specialized to dimension d+1. Explicit hypothesis in theorem_one and dimension_constants."
+- title: "Local smoothing for the Euclidean wave equation"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15"
+  type: paper
+  location: https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI
+  relationship: adapts
+  note: "Adapted projective geometry, direction and tube proofs under Apache-2.0."
+- title: "A series criterion for Hausdorff gauges of planar Kakeya sets"
+  authors: [ProgramComputer]
+  id: 10.5281/zenodo.25606067
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25606067
+  relationship: background
+  note: "Planar Kakeya criterion and the method of allocation to bands."
+related_formalizations:
+- id: "https://github.com/openai/math"
+  relationship: builds-on
+  note: "The projective and tube proofs adapt modules at commit 0364b3e06d1c3b91010358658966a9ae79491f15."
+- id: "https://github.com/mrklwk/kakeya-sharp"
+  relationship: builds-on
+  note: "The analytic input is the statement of the sharp maximal bound. It is an explicit hypothesis."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Hausdorff gauges for punctured planes and Kakeya sets given Lewko’s sharp maximal inequality"
+  abstract: >-
+    For positive plane dimension and positive codimension, one series decides
+    whether a set of zero gauge measure can contain a punctured plane through
+    every point. For lines in dimension at least two, the same series decides
+    whether a compact set of zero gauge measure can contain a unit segment in
+    every direction. The cost estimates concern compact sets that contain at
+    least one unit of k-volume on some k-plane through each point x of the
+    unit cube inside the open ball of radius 10 sqrt(n) about x. For k = 1
+    they also concern compact sets containing a unit segment in each direction.
+    In each class, take the infimum over its members and countable covers by open balls
+    of diameters in any prescribed nonempty set D of sufficiently small
+    positive numbers. The infimum is comparable, up to dimensional factors,
+    to the restricted series S(D) raised to the power minus the codimension.
+    The lower estimates and convergent cases assume Lewko's sharp Kakeya maximal inequality.
+status:
+  scope: >-
+    Five compared statements cover Theorems 1.1 and 1.2. Theorem 1.1 and the two-sided
+    estimate in Theorem 1.2 take the published maximal inequality as a hypothesis.
+    The remaining three statements give both existence results and the two
+    finite-cover upper bounds without that input. No extra axioms. The library separately proves Lemma 3.1 and the integral test for h(r)/r^n monotone near zero, and uses Lewko
+    for Lemma 2.1, the punctured-plane threshold and the single-diameter specialization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The ambient dimension is written d+k. Planes use isometric frames for
+    their Euclidean measure. Zero-diameter balls pad finite covers. The lower
+    bound also permits singletons. The proof uses a finite net of frames and
+    nested compact fibers. Only the sharp maximal inequality is assumed.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Gauges
+  statements:
+  - source: "Theorem 1.1 for k,d positive given sharpMaximalBound in dimension d+1. Both directions of both classifications, with the direction statement for k=1."
+    lean: Gauges.theorem_one
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, divergent case. Positive k and d, gauge h. A single F-sigma set null for h-Hausdorff measure and volume contains a punctured k-plane through every point."
+    lean: Gauges.punctured_example
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, divergent case for k=1 and d positive. A compact set of zero h-Hausdorff measure contains a unit segment in each direction."
+    lean: Gauges.compact_example
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, positive k and d, given sharpMaximalBound in dimension d+1. Uniform two-sided bounds for the infimal cost over each applicable compact class, for nonempty sets D of sufficiently small positive diameters. The lower bound also holds for countable covers by bounded sets with diameters in D or zero."
+    lean: Gauges.dimension_constants
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, both upper bounds without the analytic input. For positive k and d, each gauge h, every set D of sufficiently small positive diameters and every positive H below the sum, a member of each applicable class chosen for h, D and H has a finite cover by open balls of diameters in D costing at most a dimensional constant times H to the power minus d."
+    lean: Gauges.upper_costs
+    module: RegistryChallenge
+    status: proved

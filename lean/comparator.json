@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Gauges.theorem_one",
+    "Gauges.punctured_example",
+    "Gauges.compact_example",
+    "Gauges.dimension_constants",
+    "Gauges.upper_costs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

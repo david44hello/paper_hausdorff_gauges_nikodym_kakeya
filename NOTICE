@@ -1,0 +1,22 @@
+Copyright (C) Dave Goel 2026–now for new material.
+
+Portions of the Lean sources are based on the OpenAI math library at
+https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI
+and retain the Apache License, Version 2.0 in third_party/Apache-2.0.txt.
+
+The following files select and adapt the modules identified in their comments.
+https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI
+  lean/Gauges/External/Tubes.lean
+  lean/Gauges/External/Projective.lean
+  lean/Gauges/External/Chart.lean
+  lean/Gauges/External/Strip.lean
+
+The changes include module headers, imports, selection of declarations, and
+adjustments for Lean 4.37.1. The OAI definitions in lean/Gauges/Inputs/Published.lean and lean/RegistryChallenge.lean
+come from the same sources. The norm calculation in lean/Gauges/SharpStrip.lean
+adapts parts of OAI/Geometry/Nikodym/StripLp.lean and StripMoment.lean to use
+a sharp logarithmic estimate instead of a power loss.
+
+The analytic input is a hypothesis matching M. Lewko's sharpMaximalBound,
+https://github.com/mrklwk/kakeya-sharp/blob/35867137a614119f4f5a1c85683a72518a91b332/Solution.lean
+The proof of that result is external to this package.
