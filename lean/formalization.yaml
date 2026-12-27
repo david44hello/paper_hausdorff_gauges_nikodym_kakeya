@@ -45,7 +45,7 @@ sources:
   id: "PALOMAR-2026-11-15-000001"
   type: paper
   location: https://github.com/mrklwk/kakeya-sharp/blob/35867137a614119f4f5a1c85683a72518a91b332/Solution.lean
-  relationship: builds-on
+  relationship: other
   note: "KakeyaPalomar.sharpMaximalBound, version 1, specialized to dimension d+1. Explicit hypothesis in theorem_one and dimension_constants."
 - title: "Local smoothing for the Euclidean wave equation"
   authors: [OpenAI]

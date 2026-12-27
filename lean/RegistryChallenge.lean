@@ -127,7 +127,8 @@ balls costs zero for a gauge. -/
 def infCost (P : Set (E n) → Prop) (h : ℝ → ℝ) (D : Set ℝ) :=
   ⨅ s, ⨅ _ : P s, ballCost h D s
 
-/-- Finite lists of positive diameters with an ordinary real budget. -/
+/-- A finite open-ball cover with diameters in `D` and a real budget.
+`Upper` requires `D` to consist of positive diameters. -/
 def FinCover (h : ℝ → ℝ) (D : Set ℝ) (s : Set (E n)) (B : ℝ) : Prop :=
   ∃ (N : ℕ) (x : Fin N → E n) (r : Fin N → ℝ), (∀ i, r i ∈ D) ∧
     (∀ y ∈ s, ∃ i, dist y (x i) < r i / 2) ∧ (∑ i, h (r i)) ≤ B

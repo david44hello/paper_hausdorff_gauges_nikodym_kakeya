@@ -10,7 +10,8 @@ namespace Gauges
 
 variable {n d k : ℕ}
 
-/-- A test consists of a base, a choice, and a parameterized part of a plane. -/
+/-- A test specifies two measures, an admissibility condition, a parameter domain and a point map.
+The definitions `lines` and `planes` give the geometric cases. -/
 structure Test (n : ℕ) (X I U : Type) [MeasurableSpace X] [MeasurableSpace U] where
   μ : Measure X
   ν : Measure U

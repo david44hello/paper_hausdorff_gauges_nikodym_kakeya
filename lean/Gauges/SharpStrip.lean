@@ -15,7 +15,7 @@ open Metric OAI.Geometry.Nikodym
 variable {d : ℕ}
 
 /- The norm estimates below use the projective and direction change of variables
-from the local smoothing library (see External/NOTICE). Here the input is
+from the local smoothing library (see NOTICE at the repository root). Here the input is
 the sharp logarithmic estimate, and we retain its power after taking moments. -/
 
 theorem moment_norm {X F : Type*} [MeasurableSpace X] [TopologicalSpace F]

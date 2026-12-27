@@ -11,7 +11,7 @@ namespace Gauges
 
 /-!
 For each compact base, keep a compact relation between points and graph slopes.
-Its interior projects onto the base at every finite stage. Each stage covers the
+At every finite stage the projection of its interior contains the base. Each stage covers the
 traces in one separated window and preserves the earlier covers by inclusion.
 Intersecting the compact fibers gives a single slope at each point that works for
 every window and every accuracy. The traces of the limiting relation are compact.
