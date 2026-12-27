@@ -14,11 +14,22 @@ A gauge h measures a set in ℝ^n through covers in which a piece of diameter r 
 
 - `paper/hausdorff_gauges_nikodym_kakeya_v1.pdf`: the paper (v1, 8 pages).
 - `paper/hausdorff_gauges_nikodym_kakeya_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4 formalization (`lean/README.md`, `lean/WHAT_TO_READ.md`, `lean/CLAIM_MAP.tsv`, `lean/RegistryChallenge.lean`, `lean/RegistrySolution.lean`).
+- `LICENSE`, `NOTICE`, `third_party/Apache-2.0.txt`: repository and third-party license notices.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Formalization
+
+Lean 4 and nanoda checked the proofs, and `lake comparator` checked that the five proved theorems match their stated declarations. The [Lean 4 formalization](lean/README.md) covers both main theorems (Theorems 1.1 and 1.2) via five compared statements: three unconditional constructions and two results taking Lewko’s sharp Kakeya maximal inequality as an explicit input. The inequality is not proved here; its [separate Lean proof](https://github.com/mrklwk/kakeya-sharp/blob/35867137a614119f4f5a1c85683a72518a91b332/Solution.lean#L35-L43) is available in the cited repository. There are no added axioms.
+
+- Lean 4 source: https://github.com/david44hello/paper_hausdorff_gauges_nikodym_kakeya/tree/main/lean
+- Proof guide & claim map: [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv)
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Earlier public files and adapted portions listed by path or revision in `NOTICE` retain their original Apache-2.0 terms (see `NOTICE` and `third_party/Apache-2.0.txt`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
